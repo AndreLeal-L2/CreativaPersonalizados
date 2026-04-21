@@ -153,60 +153,60 @@ export default function About() {
     <section
       id="sobre"
       ref={sectionRef}
-      className="relative overflow-hidden px-6 py-24 sm:px-12 lg:px-20"
+      className="relative overflow-hidden px-4 py-16 sm:px-6 sm:py-24 lg:px-20"
     >
       <div
         ref={decorRef}
         className="pointer-events-none absolute -left-20 top-1/2 h-96 w-96 -translate-y-1/2 rounded-full bg-rose/20 blur-3xl"
       />
 
-      <div className="relative mx-auto flex max-w-7xl flex-col items-center gap-12 lg:flex-row">
+      <div className="relative mx-auto flex max-w-7xl flex-col items-center gap-8 sm:gap-12 lg:flex-row">
         <div
           ref={textRef}
-          className="flex-1 rounded-3xl bg-white/70 p-8 shadow-xl backdrop-blur-md sm:p-10"
+          className="order-2 flex-1 rounded-2xl bg-white/70 p-6 shadow-xl backdrop-blur-md sm:rounded-3xl sm:p-8 lg:order-1 lg:p-10"
         >
-          <span className="inline-block text-sm font-semibold uppercase tracking-widest text-mint">
+          <span className="inline-block text-xs font-semibold uppercase tracking-wider text-mint sm:text-sm">
             Nossa História
           </span>
-          <h2 className="mt-3 font-display text-4xl font-bold leading-tight text-dark sm:text-5xl">
+          <h2 className="mt-2 font-display text-3xl font-bold leading-tight text-dark sm:mt-3 sm:text-4xl lg:text-5xl">
             Feito à mão,
             <span className="block text-rose">com alma</span>
           </h2>
-          <p className="mt-6 text-lg leading-relaxed text-dark/90">
+          <p className="mt-4 text-base leading-relaxed text-dark/90 sm:mt-6 sm:text-lg">
             A Criativa Personalizados nasceu do amor pela papelaria e pela
             vontade de transformar o cotidiano em algo mágico. Cada agenda, caneca
             e mimo é produzido artesanalmente, com atenção aos detalhes que fazem a
             diferença.
           </p>
-          <p className="mt-4 text-lg leading-relaxed text-dark/80">
+          <p className="mt-3 text-base leading-relaxed text-dark/80 sm:mt-4 sm:text-lg">
             Utilizamos materiais de alta qualidade e técnicas que unem tradição e
             modernidade. Nosso objetivo é simples: criar peças que aqueçam o
             coração e eternizem momentos especiais.
           </p>
-          <div ref={statsRef} className="mt-8 flex gap-10">
+          <div ref={statsRef} className="mt-6 flex gap-8 sm:mt-8 sm:gap-10">
             <div>
               <span
-                className="stat-number block font-display text-4xl font-bold text-rose"
+                className="stat-number block font-display text-3xl font-bold text-rose sm:text-4xl"
                 data-value="100"
               >
                 100%
               </span>
-              <span className="text-sm text-dark/70">Satisfação</span>
+              <span className="text-xs text-dark/70 sm:text-sm">Satisfação</span>
             </div>
             <div>
               <span
-                className="stat-number block font-display text-4xl font-bold text-mint"
+                className="stat-number block font-display text-3xl font-bold text-mint sm:text-4xl"
                 data-value="100"
               >
                 100%
               </span>
-              <span className="text-sm text-dark/70">Recomendam</span>
+              <span className="text-xs text-dark/70 sm:text-sm">Recomendam</span>
             </div>
           </div>
         </div>
 
-        <div ref={imageRef} className="relative flex-1">
-          <div className="overflow-hidden rounded-2xl shadow-2xl">
+        <div ref={imageRef} className="relative order-1 flex-1 w-full max-w-xs sm:max-w-sm lg:order-2 lg:max-w-none">
+          <div className="overflow-hidden rounded-xl shadow-2xl bg-white sm:rounded-2xl">
             <img
               src="/images/1%C2%BA%20Logo%20Criativa.png"
               alt="Logo da Criativa Personalizados"
@@ -214,7 +214,7 @@ export default function About() {
               loading="lazy"
             />
           </div>
-          <div className="absolute -bottom-6 -left-6 h-32 w-32 rounded-full bg-mint/30 blur-2xl" />
+          <div className="absolute -bottom-4 -left-4 h-24 w-24 rounded-full bg-mint/30 blur-xl sm:-bottom-6 sm:-left-6 sm:h-32 sm:w-32 sm:blur-2xl" />
         </div>
       </div>
     </section>

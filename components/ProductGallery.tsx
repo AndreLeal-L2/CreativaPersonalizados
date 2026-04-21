@@ -196,17 +196,17 @@ export default function ProductGallery() {
     <section
       id="produtos"
       ref={sectionRef}
-      className="relative px-6 py-24 sm:px-12 lg:px-20"
+      className="relative px-4 py-16 sm:px-6 sm:py-24 lg:px-20"
     >
       <div className="mx-auto max-w-7xl">
         <div
           ref={titleRef}
-          className="mx-auto max-w-2xl rounded-3xl bg-white/70 p-8 shadow-xl backdrop-blur-md opacity-0"
+          className="mx-auto max-w-2xl rounded-2xl bg-white/70 p-6 shadow-xl backdrop-blur-md opacity-0 sm:rounded-3xl sm:p-8"
         >
-          <h2 className="font-display text-center text-4xl font-bold text-dark sm:text-5xl md:text-6xl">
+          <h2 className="font-display text-center text-3xl font-bold text-dark sm:text-4xl md:text-5xl">
             Nossa <span className="text-rose">Coleção</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-center text-dark/80">
+          <p className="mx-auto mt-3 max-w-xl text-center text-sm text-dark/80 sm:mt-4 sm:text-base">
             Cada peça é pensada nos mínimos detalhes para tornar seus momentos
             ainda mais especiais.
           </p>
@@ -214,7 +214,7 @@ export default function ProductGallery() {
 
         <div
           ref={gridRef}
-          className="mt-16 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3"
+          className="mt-10 grid grid-cols-1 gap-5 px-2 sm:mt-16 sm:grid-cols-2 sm:gap-6 sm:px-0 lg:grid-cols-3 lg:gap-8"
           style={{ perspective: "1200px" }}
         >
           {products.map((product) => (
@@ -232,11 +232,11 @@ export default function ProductGallery() {
                     className="bg-white"
                   />
                 </div>
-                <div className="p-5">
-                  <span className="text-xs font-medium uppercase tracking-wider text-mint">
+                <div className="p-4 sm:p-5">
+                  <span className="text-[10px] font-medium uppercase tracking-wider text-mint sm:text-xs">
                     {product.category}
                   </span>
-                  <h3 className="mt-1 font-display text-xl font-semibold text-dark transition-colors group-hover:text-mint">
+                  <h3 className="mt-1 font-display text-lg font-semibold text-dark transition-colors group-hover:text-mint sm:text-xl">
                     {product.name}
                   </h3>
                 </div>

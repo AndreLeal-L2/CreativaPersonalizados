@@ -136,32 +136,32 @@ export default function Hero() {
       {/* Animated decorative blobs */}
       <div
         ref={decorTopRef}
-        className="pointer-events-none absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full bg-rose/25 blur-[100px]"
+        className="pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-rose/25 blur-[60px] sm:h-[28rem] sm:w-[28rem] sm:blur-[100px]"
       />
       <div
         ref={decorBottomRef}
-        className="pointer-events-none absolute -bottom-32 -left-32 h-[28rem] w-[28rem] rounded-full bg-mint/25 blur-[100px]"
+        className="pointer-events-none absolute -bottom-20 -left-20 h-48 w-48 rounded-full bg-mint/25 blur-[60px] sm:h-[28rem] sm:w-[28rem] sm:blur-[100px]"
       />
       <div
         ref={decorMidRef}
-        className="pointer-events-none absolute right-1/4 top-1/3 h-40 w-40 rounded-full bg-tiffany/20 blur-[60px]"
+        className="pointer-events-none absolute right-1/4 top-1/3 h-24 w-24 rounded-full bg-tiffany/20 blur-[40px] sm:h-40 sm:w-40 sm:blur-[60px]"
       />
 
       <div
         ref={cardRef}
-        className="relative z-10 max-w-4xl rounded-3xl bg-white/70 p-10 shadow-2xl backdrop-blur-xl opacity-0 sm:p-14"
+        className="relative z-10 mx-4 max-w-4xl rounded-2xl bg-white/70 p-6 shadow-2xl backdrop-blur-xl opacity-0 sm:mx-0 sm:rounded-3xl sm:p-10 md:p-14"
         style={{ perspective: "1000px" }}
       >
         <h1
           ref={titleRef}
-          className="font-display text-5xl font-bold leading-tight text-dark opacity-0 sm:text-6xl md:text-7xl lg:text-8xl"
+          className="font-display text-4xl font-bold leading-tight text-dark opacity-0 sm:text-5xl md:text-6xl lg:text-7xl"
         >
           Criativa
           <span className="block text-rose">Personalizados</span>
         </h1>
         <p
           ref={subtitleRef}
-          className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-dark/90 opacity-0 sm:text-xl"
+          className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-dark/90 opacity-0 sm:mt-6 sm:text-lg md:text-xl"
         >
           Agendas, canecas e mimos feitos à mão com carinho. Cada peça conta uma
           história única — a sua.
@@ -171,7 +171,7 @@ export default function Hero() {
           href="#produtos"
           onMouseMove={handleMagneticMove}
           onMouseLeave={handleMagneticLeave}
-          className="mt-10 inline-block rounded-full bg-rose px-10 py-4 text-sm font-semibold uppercase tracking-widest text-white shadow-xl transition-colors hover:bg-dark opacity-0"
+          className="mt-8 inline-block rounded-full bg-rose px-8 py-3 text-sm font-semibold uppercase tracking-wider text-white shadow-xl transition-colors hover:bg-dark opacity-0 sm:mt-10 sm:px-10 sm:py-4 sm:tracking-widest"
         >
           Explorar Coleção
         </a>

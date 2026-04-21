@@ -88,7 +88,7 @@ export default function Footer() {
   return (
     <footer
       ref={sectionRef}
-      className="relative overflow-hidden border-t border-dark/10 px-6 py-20 sm:px-12 lg:px-20"
+      className="relative overflow-hidden border-t border-dark/10 px-4 py-16 sm:px-6 sm:py-20 lg:px-20"
     >
       {/* Decorative elements */}
       <div
@@ -103,13 +103,13 @@ export default function Footer() {
       <div className="relative mx-auto flex max-w-7xl flex-col items-center text-center">
         <div
           ref={cardRef}
-          className="w-full rounded-3xl bg-white/70 p-10 shadow-xl backdrop-blur-md opacity-0 sm:p-14"
+          className="w-full rounded-2xl bg-white/70 p-6 shadow-xl backdrop-blur-md opacity-0 sm:rounded-3xl sm:p-10 md:p-14"
         >
-          <h3 className="font-display text-3xl font-bold text-dark sm:text-4xl">
+          <h3 className="font-display text-2xl font-bold text-dark sm:text-3xl md:text-4xl">
             Vamos criar algo
             <span className="text-rose"> juntos?</span>
           </h3>
-          <p className="mx-auto mt-4 max-w-lg text-dark/90">
+          <p className="mx-auto mt-3 max-w-lg text-sm text-dark/90 sm:mt-4 sm:text-base">
             Entre em contato pelo WhatsApp e descubra como transformar suas ideias
             em peças únicas e personalizadas.
           </p>
@@ -118,22 +118,22 @@ export default function Footer() {
             href="https://wa.me/5500000000000"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center gap-3 rounded-full bg-dark px-8 py-4 text-sm font-semibold uppercase tracking-wider text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-rose hover:shadow-xl"
+            className="mt-6 inline-flex items-center gap-2 rounded-full bg-dark px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-rose hover:shadow-xl sm:mt-8 sm:gap-3 sm:px-8 sm:py-4 sm:text-sm"
           >
-            <MessageCircle className="h-5 w-5" />
+            <MessageCircle className="h-4 w-4 sm:h-5 sm:w-5" />
             Falar no WhatsApp
           </a>
         </div>
 
         <div
           ref={bottomRef}
-          className="mt-10 flex w-full flex-col items-center justify-between gap-4 border-t border-dark/10 pt-8 opacity-0 sm:flex-row"
+          className="mt-8 flex w-full flex-col items-center justify-between gap-3 border-t border-dark/10 pt-6 opacity-0 sm:mt-10 sm:flex-row sm:gap-4 sm:pt-8"
         >
-          <span className="text-sm text-dark/80">
+          <span className="text-xs text-dark/80 sm:text-sm">
             © 2024 Criativa Personalizados. Todos os direitos reservados.
           </span>
-          <span className="flex items-center gap-1 text-sm text-dark/80">
-            Feito com <Heart className="h-4 w-4 text-rose" /> em cada detalhe
+          <span className="flex items-center gap-1 text-xs text-dark/80 sm:text-sm">
+            Feito com <Heart className="h-3 w-3 text-rose sm:h-4 sm:w-4" /> em cada detalhe
           </span>
         </div>
       </div>
