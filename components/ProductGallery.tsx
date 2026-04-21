@@ -83,22 +83,24 @@ const products: Product[] = [
 
 export default function ProductGallery() {
   const sectionRef = useRef<HTMLElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
+  const titleRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      // Title card reveal with clip-path
       gsap.fromTo(
         titleRef.current,
-        { y: 50, opacity: 0 },
+        { y: 60, opacity: 0, clipPath: "inset(0% 50% 0% 50%)" },
         {
           y: 0,
           opacity: 1,
-          duration: 1,
-          ease: "power3.out",
+          clipPath: "inset(0% 0% 0% 0%)",
+          duration: 1.2,
+          ease: "power4.out",
           scrollTrigger: {
             trigger: titleRef.current,
-            start: "top 85%",
+            start: "top 88%",
             toggleActions: "play none none reverse",
           },
         }
@@ -106,23 +108,84 @@ export default function ProductGallery() {
 
       const cards = gridRef.current?.querySelectorAll(".product-card");
       if (cards) {
+        // 3D flip-in stagger animation
         gsap.fromTo(
           cards,
-          { y: 80, opacity: 0, scale: 0.95 },
+          {
+            y: 120,
+            opacity: 0,
+            rotateX: 25,
+            rotateY: -15,
+            filter: "blur(8px)",
+          },
           {
             y: 0,
             opacity: 1,
-            scale: 1,
-            duration: 0.8,
-            stagger: 0.15,
+            rotateX: 0,
+            rotateY: 0,
+            filter: "blur(0px)",
+            duration: 1,
+            stagger: {
+              each: 0.12,
+              from: "start",
+            },
             ease: "power3.out",
             scrollTrigger: {
               trigger: gridRef.current,
-              start: "top 80%",
+              start: "top 85%",
               toggleActions: "play none none reverse",
             },
           }
         );
+
+        // Hover 3D tilt effect on each card
+        cards.forEach((card) => {
+          const el = card as HTMLElement;
+          el.addEventListener("mousemove", (e) => {
+            const rect = el.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = (y - centerY) / 20;
+            const rotateY = (centerX - x) / 20;
+
+            gsap.to(el, {
+              rotateX,
+              rotateY,
+              scale: 1.03,
+              duration: 0.4,
+              ease: "power2.out",
+            });
+          });
+
+          el.addEventListener("mouseleave", () => {
+            gsap.to(el, {
+              rotateX: 0,
+              rotateY: 0,
+              scale: 1,
+              duration: 0.6,
+              ease: "elastic.out(1, 0.5)",
+            });
+          });
+        });
+
+        // Parallax on card images during scroll
+        cards.forEach((card) => {
+          const img = card.querySelector("img");
+          if (img) {
+            gsap.to(img, {
+              y: -20,
+              scale: 1.08,
+              scrollTrigger: {
+                trigger: card,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 1.5,
+              },
+            });
+          }
+        });
       }
     }, sectionRef);
 
@@ -136,37 +199,44 @@ export default function ProductGallery() {
       className="relative px-6 py-24 sm:px-12 lg:px-20"
     >
       <div className="mx-auto max-w-7xl">
-        <h2
+        <div
           ref={titleRef}
-          className="font-display text-center text-4xl font-bold text-dark opacity-0 sm:text-5xl md:text-6xl"
+          className="mx-auto max-w-2xl rounded-3xl bg-white/70 p-8 shadow-xl backdrop-blur-md opacity-0"
         >
-          Nossa <span className="text-tiffany">Coleção</span>
-        </h2>
-        <p className="mx-auto mt-4 max-w-xl text-center text-dark/60">
-          Cada peça é pensada nos mínimos detalhes para tornar seus momentos
-          ainda mais especiais.
-        </p>
+          <h2 className="font-display text-center text-4xl font-bold text-dark sm:text-5xl md:text-6xl">
+            Nossa <span className="text-rose">Coleção</span>
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-center text-dark/80">
+            Cada peça é pensada nos mínimos detalhes para tornar seus momentos
+            ainda mais especiais.
+          </p>
+        </div>
 
         <div
           ref={gridRef}
-          className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          className="mt-16 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3"
+          style={{ perspective: "1200px" }}
         >
           {products.map((product) => (
             <div
               key={product.id}
               className="product-card group cursor-pointer opacity-0"
+              style={{ transformStyle: "preserve-3d" }}
             >
-              <div className="overflow-hidden rounded-2xl bg-white shadow-md transition-shadow duration-300 hover:shadow-xl">
-                <ImageWithSkeleton
-                  src={product.imageSrc}
-                  alt={`Foto do produto ${product.name} - ${product.category} da Criativa Personalizados`}
-                  aspectRatio={product.aspectRatio}
-                />
+              <div className="overflow-hidden rounded-2xl bg-white shadow-lg transition-shadow duration-300 hover:shadow-2xl">
+                <div className="overflow-hidden">
+                  <ImageWithSkeleton
+                    src={product.imageSrc}
+                    alt={`Foto do produto ${product.name} - ${product.category} da Criativa Personalizados`}
+                    aspectRatio={product.aspectRatio}
+                    className="bg-white"
+                  />
+                </div>
                 <div className="p-5">
-                  <span className="text-xs font-medium uppercase tracking-wider text-tiffany">
+                  <span className="text-xs font-medium uppercase tracking-wider text-mint">
                     {product.category}
                   </span>
-                  <h3 className="mt-1 font-display text-xl font-semibold text-dark transition-colors group-hover:text-rose">
+                  <h3 className="mt-1 font-display text-xl font-semibold text-dark transition-colors group-hover:text-mint">
                     {product.name}
                   </h3>
                 </div>

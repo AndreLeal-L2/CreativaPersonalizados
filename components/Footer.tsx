@@ -9,25 +9,77 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function Footer() {
   const sectionRef = useRef<HTMLElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const bottomRef = useRef<HTMLDivElement>(null);
+  const decorLeftRef = useRef<HTMLDivElement>(null);
+  const decorRightRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      // Card reveal with scale and blur
       gsap.fromTo(
-        contentRef.current,
-        { y: 40, opacity: 0 },
+        cardRef.current,
+        {
+          y: 80,
+          opacity: 0,
+          scale: 0.92,
+          filter: "blur(12px)",
+        },
         {
           y: 0,
           opacity: 1,
-          duration: 0.8,
+          scale: 1,
+          filter: "blur(0px)",
+          duration: 1.2,
           ease: "power3.out",
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: "top 90%",
+            start: "top 85%",
             toggleActions: "play none none reverse",
           },
         }
       );
+
+      // Bottom bar slide in
+      gsap.fromTo(
+        bottomRef.current,
+        { y: 30, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          delay: 0.3,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 85%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+
+      // Decorative blobs with parallax
+      gsap.to(decorLeftRef.current, {
+        y: -60,
+        x: 30,
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 1.5,
+        },
+      });
+
+      gsap.to(decorRightRef.current, {
+        y: 50,
+        x: -20,
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 1.5,
+        },
+      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -36,36 +88,51 @@ export default function Footer() {
   return (
     <footer
       ref={sectionRef}
-      className="relative border-t border-dark/5 px-6 py-20 sm:px-12 lg:px-20"
+      className="relative overflow-hidden border-t border-dark/10 px-6 py-20 sm:px-12 lg:px-20"
     >
+      {/* Decorative elements */}
       <div
-        ref={contentRef}
-        className="mx-auto flex max-w-7xl flex-col items-center text-center opacity-0"
-      >
-        <h3 className="font-display text-3xl font-bold text-dark sm:text-4xl">
-          Vamos criar algo
-          <span className="text-rose"> juntos?</span>
-        </h3>
-        <p className="mt-4 max-w-lg text-dark/60">
-          Entre em contato pelo WhatsApp e descubra como transformar suas ideias
-          em peças únicas e personalizadas.
-        </p>
+        ref={decorLeftRef}
+        className="pointer-events-none absolute -left-16 top-10 h-48 w-48 rounded-full bg-rose/15 blur-[60px]"
+      />
+      <div
+        ref={decorRightRef}
+        className="pointer-events-none absolute -right-16 bottom-20 h-48 w-48 rounded-full bg-mint/15 blur-[60px]"
+      />
 
-        <a
-          href="https://wa.me/5500000000000"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-8 inline-flex items-center gap-3 rounded-full bg-tiffany px-8 py-4 text-sm font-semibold uppercase tracking-wider text-white shadow-lg transition-transform hover:scale-105 hover:bg-tiffany/90"
+      <div className="relative mx-auto flex max-w-7xl flex-col items-center text-center">
+        <div
+          ref={cardRef}
+          className="w-full rounded-3xl bg-white/70 p-10 shadow-xl backdrop-blur-md opacity-0 sm:p-14"
         >
-          <MessageCircle className="h-5 w-5" />
-          Falar no WhatsApp
-        </a>
+          <h3 className="font-display text-3xl font-bold text-dark sm:text-4xl">
+            Vamos criar algo
+            <span className="text-rose"> juntos?</span>
+          </h3>
+          <p className="mx-auto mt-4 max-w-lg text-dark/90">
+            Entre em contato pelo WhatsApp e descubra como transformar suas ideias
+            em peças únicas e personalizadas.
+          </p>
 
-        <div className="mt-16 flex w-full flex-col items-center justify-between gap-4 border-t border-dark/5 pt-8 sm:flex-row">
-          <span className="text-sm text-dark/50">
+          <a
+            href="https://wa.me/5500000000000"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-flex items-center gap-3 rounded-full bg-dark px-8 py-4 text-sm font-semibold uppercase tracking-wider text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-rose hover:shadow-xl"
+          >
+            <MessageCircle className="h-5 w-5" />
+            Falar no WhatsApp
+          </a>
+        </div>
+
+        <div
+          ref={bottomRef}
+          className="mt-10 flex w-full flex-col items-center justify-between gap-4 border-t border-dark/10 pt-8 opacity-0 sm:flex-row"
+        >
+          <span className="text-sm text-dark/80">
             © 2024 Criativa Personalizados. Todos os direitos reservados.
           </span>
-          <span className="flex items-center gap-1 text-sm text-dark/50">
+          <span className="flex items-center gap-1 text-sm text-dark/80">
             Feito com <Heart className="h-4 w-4 text-rose" /> em cada detalhe
           </span>
         </div>

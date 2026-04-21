@@ -8,10 +8,11 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        rose: "#FFB7D5",
-        tiffany: "#40E0D0",
-        creme: "#FDFCF0",
-        dark: "#1a1a1a",
+        rose: "#FF8FB0",
+        tiffany: "#5DD3E2",
+        creme: "#FFF5E1",
+        dark: "#0F2F3A",
+        mint: "#4ECDC4",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],

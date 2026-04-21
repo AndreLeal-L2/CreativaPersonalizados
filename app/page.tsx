@@ -6,7 +6,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 
 export default function Home() {
   return (
-    <main className="bg-creme">
+    <main>
       <SmoothScroll />
       <Hero />
       <ProductGallery />
