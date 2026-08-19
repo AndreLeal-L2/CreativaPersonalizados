@@ -1,124 +1,93 @@
 # Criativa Personalizados
 
-Loja online cinematográfica para a Criativa Personalizados — papelaria artesanal feita à mão.
+Loja online cinematografica para a Criativa Personalizados, focada em papelaria artesanal feita a mao e produtos personalizados.
 
-## Tech Stack
+## Funcionalidades
 
-- **Framework:** Next.js 14 + React 18 + TypeScript
-- **Estilo:** Tailwind CSS
-- **Animações:** GSAP + ScrollTrigger
-- **Smooth Scroll:** Lenis
-- **Ícones:** Lucide React
+- Landing page responsiva.
+- Galeria de produtos com categorias.
+- Animacoes com GSAP e ScrollTrigger.
+- Smooth scroll com Lenis.
+- Componentes de imagem com skeleton loading.
+- CTA para contacto/encomendas.
 
-## Deploy na Vercel
+## Stack
 
-### Opção 1: Deploy via CLI (Recomendado)
+- Next.js 14
+- React 18
+- TypeScript
+- Tailwind CSS
+- GSAP + ScrollTrigger
+- Lenis
+- Lucide React
+
+## Desenvolvimento
+
+Instale dependencias:
 
 ```bash
-# Instale o Vercel CLI globalmente se ainda não tiver
-npm i -g vercel
-
-# Faça login
-vercel login
-
-# Deploy
-vercel --prod
+npm install
 ```
 
-### Opção 2: Deploy via Git (GitHub + Vercel)
+Inicie o ambiente local:
 
-1. Crie um repositório no GitHub e envie este projeto.
-2. No [dashboard da Vercel](https://vercel.com), clique em **"Add New Project"**.
-3. Importe o repositório GitHub.
-4. O framework Next.js será detectado automaticamente.
-5. Clique em **Deploy**.
+```bash
+npm run dev
+```
 
-### Opção 3: Deploy Estático (Export)
+## Scripts
 
-O projeto já está configurado com `output: 'export'` no `next.config.js`. Para gerar os arquivos estáticos:
+| Comando | Descricao |
+| --- | --- |
+| `npm run dev` | Inicia o servidor de desenvolvimento. |
+| `npm run build` | Gera o build de producao/export estatico. |
+| `npm run lint` | Executa verificacao de lint. |
+
+## Deploy
+
+O projeto esta preparado para deploy na Vercel e tambem para export estatico via Next.js.
 
 ```bash
 npm run build
 ```
 
-A pasta `out/` conterá os arquivos prontos para hospedagem estática.
+Quando configurado com `output: 'export'`, os ficheiros estaticos ficam na pasta `out/`.
 
-## Como Substituir as Imagens dos Produtos
+## Imagens dos Produtos
 
-As imagens dos produtos estão centralizadas no arquivo:
+As imagens dos produtos ficam centralizadas em:
 
-```
-/components/ProductGallery.tsx
-```
-
-E a imagem da seção "Sobre" está em:
-
-```
-/components/About.tsx
+```text
+components/ProductGallery.tsx
 ```
 
-### Passo a passo:
+A imagem da seccao Sobre fica em:
 
-1. **Copie suas fotos** para a pasta `public/images/`.
-2. **Atualize os caminhos** no array `products` de `ProductGallery.tsx`:
-
-```tsx
-const products: Product[] = [
-  {
-    id: 1,
-    name: "Nome do Produto",
-    category: "Agendas", // ou "Canecas", "Mimos"
-    imageSrc: "/images/sua-foto-aqui.jpg",
-    aspectRatio: "4/5",  // ou "1/1" para quadradas
-  },
-  // ...adicione mais produtos
-];
+```text
+components/About.tsx
 ```
 
-3. **Atualize a imagem da seção Sobre** em `About.tsx`:
+Para substituir imagens:
 
-```tsx
-<img src="/images/sua-foto-sobre.jpg" alt="..." />
+1. Copie as fotos para `public/images/`.
+2. Atualize os caminhos no array `products` em `ProductGallery.tsx`.
+3. Ajuste a imagem da seccao Sobre em `About.tsx`.
+
+## Estrutura
+
+```text
+app/                    Estrutura principal do Next.js
+components/             Componentes da landing page
+public/images/          Fotos e assets dos produtos
+next.config.js          Configuracao do Next.js
+tailwind.config.ts      Paleta e configuracao do Tailwind
 ```
 
-### Dicas para as fotos:
+## Identidade Visual
 
-- **Agendas:** use `aspectRatio: "4/5"` (vertical) para destacar o formato.
-- **Canecas/Mimos:** use `aspectRatio: "1/1"` (quadrado) para grid harmônico.
-- Todas as imagens têm **skeleton loading** automático e **efeito hover** de zoom + brilho.
-
-## Estrutura do Projeto
-
-```
-├── app/
-│   ├── globals.css      # Estilos globais + animações skeleton
-│   ├── layout.tsx     # Metadata e estrutura raiz
-│   └── page.tsx       # Montagem das seções
-├── components/
-│   ├── Hero.tsx           # Hero com animação de entrada + botão magnético
-│   ├── ProductGallery.tsx # Grid de produtos com ScrollTrigger
-│   ├── About.tsx          # Seção Sobre com parallax reveal
-│   ├── Footer.tsx         # Rodapé + CTA WhatsApp
-│   ├── ImageWithSkeleton.tsx # Componente de imagem com loading
-│   └── SmoothScroll.tsx   # Lenis smooth scroll
-├── public/images/     # Suas fotos dos produtos
-├── next.config.js     # Configuração de export + imagens
-└── tailwind.config.ts # Paleta de cores (Rosa, Tiffany, Creme)
-```
-
-## Cores da Identidade Visual
-
-| Cor         | Hex       | Tailwind      |
-|-------------|-----------|---------------|
-| Rosa        | `#FFB7D5` | `bg-rose`     |
-| Azul Tiffany| `#40E0D0` | `bg-tiffany`  |
-| Creme       | `#FDFCF0` | `bg-creme`    |
-| Escuro      | `#1a1a1a` | `text-dark`   |
-
-## Scripts Disponíveis
-
-```bash
-npm run dev     # Servidor de desenvolvimento (localhost:3000)
-npm run build   # Build de produção (gera pasta out/)
-npm run lint    # Verificação de lint
-```
+| Cor | Hex | Uso |
+| --- | --- | --- |
+| Rosa | `#FFB7D5` | Destaques principais |
+| Azul Tiffany | `#40E0D0` | Acentos visuais |
+| Creme | `#FDFCF0` | Base clara |
+| Escuro | `#1a1a1a` | Texto |
