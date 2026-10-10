@@ -1,15 +1,15 @@
 # Criativa Personalizados
 
-Loja online cinematografica para a Criativa Personalizados, focada em papelaria artesanal feita a mao e produtos personalizados.
+Cinematic online store for Criativa Personalizados, focused on handmade stationery and personalized products.
 
-## Funcionalidades
+## Features
 
-- Landing page responsiva.
-- Galeria de produtos com categorias.
-- Animacoes com GSAP e ScrollTrigger.
-- Smooth scroll com Lenis.
-- Componentes de imagem com skeleton loading.
-- CTA para contacto/encomendas.
+- Responsive landing page.
+- Product gallery with categories.
+- Animations with GSAP and ScrollTrigger.
+- Smooth scrolling with Lenis.
+- Image components with skeleton loading.
+- CTA for contact and orders.
 
 ## Stack
 
@@ -21,15 +21,15 @@ Loja online cinematografica para a Criativa Personalizados, focada em papelaria 
 - Lenis
 - Lucide React
 
-## Desenvolvimento
+## Development
 
-Instale dependencias:
+Install dependencies:
 
 ```bash
 npm install
 ```
 
-Inicie o ambiente local:
+Start the local environment:
 
 ```bash
 npm run dev
@@ -37,57 +37,57 @@ npm run dev
 
 ## Scripts
 
-| Comando | Descricao |
+| Command | Description |
 | --- | --- |
-| `npm run dev` | Inicia o servidor de desenvolvimento. |
-| `npm run build` | Gera o build de producao/export estatico. |
-| `npm run lint` | Executa verificacao de lint. |
+| `npm run dev` | Starts the development server. |
+| `npm run build` | Generates the production/static export build. |
+| `npm run lint` | Runs the lint check. |
 
 ## Deploy
 
-O projeto esta preparado para deploy na Vercel e tambem para export estatico via Next.js.
+The project is prepared for deployment on Vercel and also for static export through Next.js.
 
 ```bash
 npm run build
 ```
 
-Quando configurado com `output: 'export'`, os ficheiros estaticos ficam na pasta `out/`.
+When configured with `output: 'export'`, the static files are generated in the `out/` folder.
 
-## Imagens dos Produtos
+## Product Images
 
-As imagens dos produtos ficam centralizadas em:
+Product images are centralized in:
 
 ```text
 components/ProductGallery.tsx
 ```
 
-A imagem da seccao Sobre fica em:
+The image for the About section is in:
 
 ```text
 components/About.tsx
 ```
 
-Para substituir imagens:
+To replace images:
 
-1. Copie as fotos para `public/images/`.
-2. Atualize os caminhos no array `products` em `ProductGallery.tsx`.
-3. Ajuste a imagem da seccao Sobre em `About.tsx`.
+1. Copy the photos to `public/images/`.
+2. Update the paths in the `products` array in `ProductGallery.tsx`.
+3. Adjust the About section image in `About.tsx`.
 
-## Estrutura
+## Structure
 
 ```text
-app/                    Estrutura principal do Next.js
-components/             Componentes da landing page
-public/images/          Fotos e assets dos produtos
-next.config.js          Configuracao do Next.js
-tailwind.config.ts      Paleta e configuracao do Tailwind
+app/                    Main Next.js structure
+components/             Landing page components
+public/images/          Product photos and assets
+next.config.js          Next.js configuration
+tailwind.config.ts      Tailwind palette and configuration
 ```
 
-## Identidade Visual
+## Visual Identity
 
-| Cor | Hex | Uso |
+| Color | Hex | Use |
 | --- | --- | --- |
-| Rosa | `#FFB7D5` | Destaques principais |
-| Azul Tiffany | `#40E0D0` | Acentos visuais |
-| Creme | `#FDFCF0` | Base clara |
-| Escuro | `#1a1a1a` | Texto |
+| Pink | `#FFB7D5` | Main highlights |
+| Tiffany Blue | `#40E0D0` | Visual accents |
+| Cream | `#FDFCF0` | Light base |
+| Dark | `#1a1a1a` | Text |
